@@ -142,10 +142,17 @@ IOA_RULES Snowflake Table
 ├── configs/
 │   ├── collection_config.yml
 │   └── yaml_template.yml
+├── utils
+│   ├── __init__.py
+│   ├── build_master_yaml.py
+│   ├── crowdstrike_client.py
+│   ├── key_formatting.py
+│   └── yaml_helpers.py
 ├── README.md
 ├── rules/
 │   ├── linux
 │   │   ├── domain_name
+│   │       └── Example_Detection_id114.yaml
 │   │   ├── file_creation
 │   │   ├── network_connection
 │   │   └── process_creation
