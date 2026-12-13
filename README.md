@@ -35,7 +35,7 @@ The pipeline ensures:
 5. **Snowflake**
    - Consolidated IOA rules are pushed into:
      ```
-     DATASTORE_PROD.DETECTION.IOA_RULES
+     IOA_RULES
      ```
 
 ---
