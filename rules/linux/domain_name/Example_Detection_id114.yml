@@ -1,0 +1,50 @@
+crowdstrike:
+  rule_name: "Suspicious PowerShell Execution with Encoded Command"
+  author: "Detection Engineering"
+  description: "Detects PowerShell processes launched with encoded command arguments, which may indicate obfuscated script execution."
+  enabled: true
+  deleted: false
+  ioa_url: "https://falcon.crowdstrike.com/configuration/custom-ioa-groups/example-group-id/rules/example-rule-id"
+  created_on: "2026-06-01T14:30:00Z"
+  modified_on: "2026-12-10T16:45:00Z"
+  modified_by: "detection.engineer@example.com"
+  instance_id: "12345678"
+  instance_version: 4
+  rulegroup_name: "Windows - Suspicious Script Execution"
+  rulegroup_id: "a1b2c3d4e5f678901234567890abcdef"
+  operating_system: "Windows"
+  rule_type: "Process Creation"
+  action_label: "Detect"
+  severity: "Medium"
+  detection:
+    grandparentimagefilename-include: ".*"
+    grandparentimagefilename-exclude: null
+    grandparentcommandline-include: ".*"
+    grandparentcommandline-exclude: null
+    parentimagefilename-include: ".*"
+    parentimagefilename-exclude: null
+    parentcommandline-include: ".*"
+    parentcommandline-exclude: null
+    imagefilename-include: '.*\\(powershell|pwsh)\.exe$'
+    imagefilename-exclude: null
+    commandline-include: '.*\s-(enc|encodedcommand)\s+.*'
+    commandline-exclude: null
+input_data:
+  dev: false
+  risk_score: 65
+  signal_candidate: true
+  references:
+    - "https://attack.mitre.org/techniques/T1059/001/"
+    - "https://attack.mitre.org/techniques/T1027/"
+  mitre_tactic:
+    - "Execution"
+    - "Defense Evasion"
+  mitre_technique:
+    - "T1059.001 - PowerShell"
+    - "T1027 - Obfuscated Files or Information"
+  source: "Internal Threat Hunting"
+  known_false_positives:
+    - "Legitimate endpoint management software"
+    - "Authorized system administration scripts"
+    - "Automated software deployment tools"
+    - "Approved IT maintenance activities"
