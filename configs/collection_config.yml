@@ -1,0 +1,43 @@
+# CrowdStrike API CustomIOA Rule Collection Settings (not implemented)
+get_rules:
+  all_enabled: true
+  after_regroup: false
+
+
+# Key Name Index for YAML Keys -> CS_IOA API Key Conversion
+key_name_index:
+
+  # All Keys that would be found at the Rulegroup level
+  rulegroup_keys:
+    rulegroup_name: "name"      # REQUIRED | Program Will Break if Removed
+    rulegroup_id: "id"          # REQUIRED | Program Will Break if Removed
+    operating_system: "platform" # REQUIRED | Program Will Break if Removed
+
+  # All Keys that would be found at the individual rule level
+  rule_keys:
+    instance_id: "instance_id"   # REQUIRED | Program Will Break if Removed
+    modified_on: "modified_on"   # REQUIRED | Program Will Break if Removed
+    rule_type: "ruletype_name"   # REQUIRED | Program Will Break if Removed
+    rule_name: "name"            # REQUIRED | Program Will Break if Removed
+    author: "created_by"
+    description: "description"
+    enabled: "enabled"
+    deleted: "deleted"
+    ioa_url:
+    created_on: "created_on"
+    modified_by: "modified_by"
+    instance_version: "instance_version"
+    action_label: "action_label"
+    severity: "pattern_severity"
+    detection: "field_values"
+
+  # All Keys that will be WRITTEN by Hunters/Detection Engineers
+  input_keys:
+    dev: "dev"
+    risk_score: "risk_score"
+    signal_candidate: "signal_candidate"
+    references: "references"
+    mitre_tactic: "mitre_tactic"
+    mitre_technique: "mitre_technique"
+    source: "source"
+    known_false_positives: "known_false_positives"
